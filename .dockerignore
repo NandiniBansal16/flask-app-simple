@@ -1,0 +1,35 @@
+# Git and CI
+.git
+.github
+.gitignore
+
+# Documentation
+*.md
+
+# Python caches and virtual environments
+__pycache__
+*.py[cod]
+*$py.class
+.venv
+venv
+env
+
+# Local env files
+.env
+.env.*
+
+# Tests, linting, and compose files
+tests
+pyproject.toml
+requirements-dev.txt
+docker-compose.yml
+.pytest_cache
+.ruff_cache
+.coverage
+htmlcov
+
+# IDEs and OS files
+.vscode
+.idea
+.DS_Store
+Thumbs.db
