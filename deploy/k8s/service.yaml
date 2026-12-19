@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: flask-app-simple
+  labels:
+    app: flask-app-simple
+spec:
+  type: ClusterIP
+  selector:
+    app: flask-app-simple
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+      protocol: TCP
