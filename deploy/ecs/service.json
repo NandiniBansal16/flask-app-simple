@@ -1,0 +1,36 @@
+{
+  "cluster": "flask-app-cluster",
+  "serviceName": "flask-app-simple-service",
+  "taskDefinition": "flask-app-simple",
+  "desiredCount": 2,
+  "launchType": "FARGATE",
+  "deploymentConfiguration": {
+    "maximumPercent": 200,
+    "minimumHealthyPercent": 100,
+    "deploymentCircuitBreaker": {
+      "enable": true,
+      "rollback": true
+    }
+  },
+  "networkConfiguration": {
+    "awsvpcConfiguration": {
+      "subnets": [
+        "<SUBNET_ID_1>",
+        "<SUBNET_ID_2>"
+      ],
+      "securityGroups": [
+        "<SECURITY_GROUP_ID>"
+      ],
+      "assignPublicIp": "ENABLED"
+    }
+  },
+  "loadBalancers": [
+    {
+      "targetGroupArn": "<TARGET_GROUP_ARN>",
+      "containerName": "flask-app-simple",
+      "containerPort": 8080
+    }
+  ],
+  "healthCheckGracePeriodSeconds": 30,
+  "enableExecuteCommand": false
+}
