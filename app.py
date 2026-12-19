@@ -14,6 +14,8 @@ from typing import Any, Dict, Optional, Tuple
 from flask import Flask, Response, g, jsonify, request
 from werkzeug.exceptions import HTTPException
 
+from api.v1 import api_v1_bp
+
 
 def _parse_bool(value: Optional[str], default: bool = False) -> bool:
     """Parse common truthy strings into a boolean."""
@@ -254,6 +256,8 @@ def create_app(config_overrides: Optional[Dict[str, Any]] = None) -> Flask:
             ]
         )
         return Response("\n".join(lines) + "\n", mimetype="text/plain; version=0.0.4; charset=utf-8")
+
+    flask_app.register_blueprint(api_v1_bp)
 
     return flask_app
 

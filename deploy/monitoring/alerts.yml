@@ -1,0 +1,25 @@
+groups:
+  - name: flask-app-alerts
+    rules:
+      - alert: FlaskAppDown
+        expr: up{job="flask-app-simple"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "flask-app-simple is unreachable"
+          description: "Prometheus failed to scrape {{ $labels.instance }} for more than 1 minute."
+
+      - alert: FlaskAppHigh5xxRate
+        expr: |
+          (
+            rate(flask_app_requests_by_status_total{status="5xx"}[5m])
+            /
+            clamp_min(rate(flask_app_requests_total[5m]), 0.001)
+          ) > 0.05
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High 5xx error rate detected"
+          description: "More than 5% of requests returned 5xx errors over the last 5 minutes."

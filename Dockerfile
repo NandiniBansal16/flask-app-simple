@@ -31,6 +31,7 @@ WORKDIR /app
 
 COPY --from=builder /install /usr/local
 COPY --chown=appuser:appgroup app.py run.py ./
+COPY --chown=appuser:appgroup api ./api
 
 USER appuser
 
